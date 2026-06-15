@@ -1,0 +1,81 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+
+const ring: Record<Project["accent"], string> = {
+  amethyst: "hover:border-amethyst/60",
+  emerald: "hover:border-emerald/60",
+  gold: "hover:border-gold/60",
+};
+
+const dot: Record<Project["accent"], string> = {
+  amethyst: "bg-amethyst",
+  emerald: "bg-emerald",
+  gold: "bg-gold",
+};
+
+const isExternal = project.href.startsWith("http");
+---
+
+<a
+  href={project.href}
+  data-stagger-item
+  class:list={[
+    "reveal group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/8 bg-ink p-7 shadow-xl transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amethyst",
+    ring[project.accent],
+  ]}
+  style={`view-transition-name: card-${project.slug}`}
+  {...isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}}
+>
+  <!-- sheen sweep on hover -->
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/5 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+  >
+  </span>
+
+  <div class="relative">
+    <div
+      class="mb-5 flex items-center gap-2 text-xs uppercase tracking-widest text-mist"
+    >
+      <span class:list={["inline-block h-1.5 w-1.5 rounded-full", dot[project.accent]]}></span>
+      {project.year}
+    </div>
+
+    <h3 class="font-display text-2xl font-semibold leading-tight text-chalk">
+      {project.title}
+    </h3>
+    <p class="mt-3 text-sm leading-relaxed text-mist">{project.blurb}</p>
+  </div>
+
+  <div class="relative mt-7 flex items-center justify-between">
+    <ul class="flex flex-wrap gap-2">
+      {
+        project.tags.map((tag) => (
+          <li class="rounded-full border border-white/10 px-3 py-1 text-[11px] text-mist">
+            {tag}
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- arrow slides right on hover -->
+    <svg
+      class="h-5 w-5 shrink-0 text-mist transition-all duration-300 group-hover:translate-x-1 group-hover:text-chalk"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+      <polyline points="12 5 19 12 12 19"></polyline>
+    </svg>
+  </div>
+</a>

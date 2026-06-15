@@ -1,0 +1,128 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Override the default canonical/OG image if a demo wants its own. */
+  image?: string;
+}
+
+const {
+  title = "afoxvision — design studio",
+  description = "A working showcase of high-end website design by Fox. Each site is live and explorable.",
+  image = "/og-image.jpg",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Preload the two variable fonts to avoid layout shift -->
+    <link
+      rel="preload"
+      href="/fonts/fraunces-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/hanken-grotesk-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Smooth client-side routing + native View Transitions -->
+    <ClientRouter />
+
+    <!-- Flip no-js -> js before paint so .reveal elements stay hidden -->
+    <script is:inline>
+      document.documentElement.classList.remove("no-js");
+    </script>
+  </head>
+
+  <body class="bg-void text-chalk">
+    <slot />
+
+    <!--
+      Global Motion runtime.
+      Re-runs after every View Transition navigation so animations
+      fire on client-side route changes too.
+    -->
+    <script>
+      import { animate, stagger, inView } from "motion";
+
+      const prefersReduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
+
+      function runAnimations() {
+        if (prefersReduced) return;
+
+        // Single-element reveals (headings, hero, section intros)
+        document
+          .querySelectorAll<HTMLElement>("[data-reveal]:not([data-animated])")
+          .forEach((el) => {
+            el.dataset.animated = "true";
+            inView(
+              el,
+              () => {
+                animate(
+                  el,
+                  { opacity: [0, 1], y: [24, 0] },
+                  { duration: 0.7, easing: EASE }
+                );
+              },
+              { amount: 0.2 }
+            );
+          });
+
+        // Staggered groups (project cards, feature lists)
+        document
+          .querySelectorAll<HTMLElement>("[data-stagger]:not([data-animated])")
+          .forEach((group) => {
+            group.dataset.animated = "true";
+            const items =
+              group.querySelectorAll<HTMLElement>("[data-stagger-item]");
+            inView(
+              group,
+              () => {
+                animate(
+                  items,
+                  { opacity: [0, 1], y: [28, 0] },
+                  { duration: 0.6, delay: stagger(0.08), easing: EASE }
+                );
+              },
+              { amount: 0.15 }
+            );
+          });
+      }
+
+      runAnimations();
+      document.addEventListener("astro:page-load", runAnimations);
+    </script>
+  </body>
+</html>

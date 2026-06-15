@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumina Mall — afoxvision</title>
+    <meta
+      name="description"
+      content="Cinematic virtual shopping directory across 58 retailers."
+    />
+    <link
+      rel="icon"
+      href="/favicon.svg"
+      type="image/svg+xml"
+    />
+    <style>
+      /* Self-contained: this demo owns its styles entirely and cannot
+         leak into the hub. Served verbatim at /projects/lumina-mall/. */
+      :root {
+        --void: #0a0a0f;
+        --ink: #12121a;
+        --amethyst: #7c5cff;
+        --gold: #d4a657;
+        --mist: #b8b6c8;
+        --chalk: #f4f2ff;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: var(--void);
+        color: var(--chalk);
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+      }
+      .wrap {
+        max-width: 40rem;
+        text-align: center;
+      }
+      a.back {
+        color: var(--mist);
+        text-decoration: none;
+        font-size: 0.85rem;
+      }
+      a.back:hover {
+        color: var(--chalk);
+      }
+      .eyebrow {
+        color: var(--gold);
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        margin: 1.5rem 0 0.75rem;
+      }
+      h1 {
+        font-family: ui-serif, Georgia, serif;
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        font-weight: 600;
+        line-height: 1.05;
+      }
+      p.lede {
+        color: var(--mist);
+        margin-top: 1rem;
+        line-height: 1.6;
+      }
+      .frame {
+        margin-top: 2.5rem;
+        aspect-ratio: 16 / 10;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1rem;
+        background: var(--ink);
+        display: grid;
+        place-items: center;
+        color: var(--mist);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back" href="/#work">&larr; Back to all work</a>
+      <p class="eyebrow">2026</p>
+      <h1>Lumina Mall</h1>
+      <p class="lede">
+        A cinematic virtual shopping directory across 58 US retailers. This is a
+        fully self-contained build served straight from
+        <code>/public/projects/</code> — replace it with your real app.
+      </p>
+      <div class="frame">Demo canvas — drop your single-file build here</div>
+    </div>
+  </body>
+</html>

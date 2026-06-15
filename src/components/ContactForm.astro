@@ -1,0 +1,112 @@
+---
+import { isSupabaseConfigured } from "../lib/supabase";
+---
+
+<section id="contact" class="mx-auto max-w-2xl px-6 py-24">
+  <header data-reveal class="reveal mb-10 text-center">
+    <p class="mb-3 text-sm uppercase tracking-[0.3em] text-gold">Contact</p>
+    <h2 class="font-display text-4xl font-semibold">Let's build something.</h2>
+    <p class="mt-3 text-mist">Tell me about the site you have in mind.</p>
+  </header>
+
+  <form id="contact-form" data-reveal class="reveal flex flex-col gap-4">
+    <label class="sr-only" for="cf-name">Name</label>
+    <input
+      id="cf-name"
+      name="name"
+      required
+      autocomplete="name"
+      placeholder="Name"
+      class="rounded-xl border border-white/10 bg-ink px-4 py-3 text-chalk outline-none transition-colors placeholder:text-mist/60 focus:border-amethyst/60"
+    />
+
+    <label class="sr-only" for="cf-email">Email</label>
+    <input
+      id="cf-email"
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      placeholder="Email"
+      class="rounded-xl border border-white/10 bg-ink px-4 py-3 text-chalk outline-none transition-colors placeholder:text-mist/60 focus:border-amethyst/60"
+    />
+
+    <label class="sr-only" for="cf-message">Message</label>
+    <textarea
+      id="cf-message"
+      name="message"
+      required
+      rows="4"
+      placeholder="What are you building?"
+      class="resize-y rounded-xl border border-white/10 bg-ink px-4 py-3 text-chalk outline-none transition-colors placeholder:text-mist/60 focus:border-amethyst/60"
+    ></textarea>
+
+    <button
+      type="button"
+      id="contact-submit"
+      class="self-start rounded-full bg-chalk px-7 py-3 font-semibold text-void transition-all duration-300 hover:scale-[1.02] hover:bg-amethyst hover:text-chalk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amethyst disabled:opacity-60"
+    >
+      Send
+    </button>
+
+    <p
+      id="contact-status"
+      class="text-sm text-mist"
+      role="status"
+      aria-live="polite"
+    >
+    </p>
+  </form>
+</section>
+
+<!-- Make the build-time config flag available to the client script -->
+<script is:inline define:vars={{ configured: isSupabaseConfigured }}>
+  window.__SUPABASE_READY = configured;
+</script>
+
+<script>
+  import { supabase } from "../lib/supabase";
+
+  function wire() {
+    const btn = document.getElementById(
+      "contact-submit"
+    ) as HTMLButtonElement | null;
+    const form = document.getElementById(
+      "contact-form"
+    ) as HTMLFormElement | null;
+    const status = document.getElementById("contact-status");
+    if (!btn || !form || !status || btn.dataset.wired) return;
+    btn.dataset.wired = "true";
+
+    btn.addEventListener("click", async () => {
+      if (!form.reportValidity()) return;
+
+      if (!(window as any).__SUPABASE_READY || !supabase) {
+        status.textContent =
+          "Form backend isn't connected yet — add your Supabase keys to enable submissions.";
+        return;
+      }
+
+      const data = new FormData(form);
+      btn.disabled = true;
+      status.textContent = "Sending…";
+
+      const { error } = await supabase.from("contacts").insert({
+        name: data.get("name"),
+        email: data.get("email"),
+        message: data.get("message"),
+      });
+
+      btn.disabled = false;
+      if (error) {
+        status.textContent = "Something went wrong — please try again.";
+        return;
+      }
+      status.textContent = "Sent. I'll be in touch.";
+      form.reset();
+    });
+  }
+
+  wire();
+  document.addEventListener("astro:page-load", wire);
+</script>

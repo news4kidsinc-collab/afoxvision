@@ -1,0 +1,47 @@
+---
+const principles = [
+  {
+    title: "Fast by default",
+    body: "Static-first builds that load instantly and hold up on a phone, not just a demo reel.",
+  },
+  {
+    title: "Made to be felt",
+    body: "Considered motion and type that give each site a presence you remember.",
+  },
+  {
+    title: "Built to last",
+    body: "Clean, independent code per project — easy to hand off, extend, or run for years.",
+  },
+];
+---
+
+<section id="studio" class="mx-auto max-w-6xl px-6 py-24">
+  <div class="grid gap-14 lg:grid-cols-[1fr_1.2fr]">
+    <div data-reveal class="reveal">
+      <p class="mb-3 text-sm uppercase tracking-[0.3em] text-gold">Studio</p>
+      <h2 class="font-display text-4xl font-semibold leading-tight">
+        One builder, full range.
+      </h2>
+      <p class="mt-5 max-w-md leading-relaxed text-mist">
+        afoxvision is the design practice of Fox — websites across commerce,
+        education, ministry, and games, each shipped end to end.
+      </p>
+    </div>
+
+    <div data-stagger class="grid gap-5 sm:grid-cols-3 lg:grid-cols-1">
+      {
+        principles.map((p) => (
+          <div
+            data-stagger-item
+            class="reveal rounded-xl border border-white/8 bg-ink p-6"
+          >
+            <h3 class="font-display text-lg font-semibold text-chalk">
+              {p.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-mist">{p.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
