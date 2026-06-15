@@ -19,7 +19,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -57,9 +57,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <!-- Smooth client-side routing + native View Transitions -->
     <ClientRouter />
 
-    <!-- Flip no-js -> js before paint so .reveal elements stay hidden -->
+    <!-- Enable entrance animations only when motion is allowed. Runs before
+         paint, so content is hidden only if we're actually going to animate it.
+         No JS / reduced motion => content stays visible. -->
     <script is:inline>
-      document.documentElement.classList.remove("no-js");
+      try {
+        if (
+          window.matchMedia &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.classList.add("anim");
+        }
+      } catch (e) {}
     </script>
   </head>
 
@@ -73,6 +82,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     -->
     <script>
       import { animate, stagger, inView } from "motion";
+
+      // Signals the failsafe (below) that the animation runtime did load.
+      (window as any).__motionOK = true;
 
       const prefersReduced = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
@@ -124,6 +136,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
       runAnimations();
       document.addEventListener("astro:page-load", runAnimations);
+    </script>
+
+    <!-- Failsafe: guarantee content is visible even if the animation runtime
+         fails to load or misbehaves. Removing .anim makes every .reveal
+         element visible via CSS, with no dependency on JavaScript succeeding. -->
+    <script is:inline>
+      (function () {
+        function revealAll() {
+          document.documentElement.classList.remove("anim");
+        }
+        // If the module never executed, reveal quickly.
+        setTimeout(function () {
+          if (!window.__motionOK) revealAll();
+        }, 1800);
+        // Belt-and-suspenders: always ensure visibility shortly after.
+        setTimeout(revealAll, 5000);
+        // And the moment the page finishes loading, if motion didn't load.
+        window.addEventListener("load", function () {
+          setTimeout(function () {
+            if (!window.__motionOK) revealAll();
+          }, 400);
+        });
+      })();
     </script>
   </body>
 </html>

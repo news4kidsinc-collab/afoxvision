@@ -46,14 +46,15 @@ body { min-height: 100dvh; }
   color: var(--color-cream);
 }
 
-/* Animation primitives: hidden until the Motion runtime reveals them.
-   No-JS / reduced-motion fall back to fully visible. */
-.reveal { opacity: 0; }
-.no-js .reveal { opacity: 1; }
+/* Content is visible by DEFAULT. Entrance animation is enhancement only:
+   an inline head script adds .anim to <html> (before paint) when motion is
+   allowed, which hides .reveal so Motion can animate them in. If the runtime
+   never loads, a failsafe removes .anim and everything stays visible. */
+html.anim .reveal { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1 !important; transform: none !important; }
+  html.anim .reveal { opacity: 1 !important; transform: none !important; }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
