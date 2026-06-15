@@ -100,3 +100,4 @@ Powers contact-form submissions. Without keys, the form shows a friendly
 
 The anon key can only insert, never read — submissions are viewed in the
 Supabase dashboard.
+# afoxvision
