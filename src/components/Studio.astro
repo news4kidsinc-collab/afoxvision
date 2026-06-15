@@ -2,43 +2,60 @@
 const principles = [
   {
     title: "Fast by default",
-    body: "Static-first builds that load instantly and hold up on a phone, not just a demo reel.",
+    body: "Static-first builds that load instantly and feel sharp on a phone, not just a demo reel.",
   },
   {
     title: "Made to be felt",
-    body: "Considered motion and type that give each site a presence you remember.",
+    body: "Considered motion and typography give each site a presence you actually remember.",
   },
   {
     title: "Built to last",
-    body: "Clean, independent code per project — easy to hand off, extend, or run for years.",
+    body: "Clean, independent code per project — easy to run, extend, and trust for years.",
   },
 ];
+
+const domains = ["EdTech", "Faith", "Commerce", "Games", "Tools", "Family"];
 ---
 
-<section id="studio" class="mx-auto max-w-6xl px-6 py-24">
-  <div class="grid gap-14 lg:grid-cols-[1fr_1.2fr]">
+<section id="studio" class="relative mx-auto max-w-6xl px-6 py-24">
+  <div class="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
     <div data-reveal class="reveal">
-      <p class="mb-3 text-sm uppercase tracking-[0.3em] text-gold">Studio</p>
-      <h2 class="font-display text-4xl font-semibold leading-tight">
-        One builder, full range.
+      <p class="mb-3 text-sm uppercase tracking-[0.3em] text-amber">Studio</p>
+      <h2 class="font-display text-4xl font-semibold leading-tight sm:text-5xl">
+        One builder,<br />full range.
       </h2>
-      <p class="mt-5 max-w-md leading-relaxed text-mist">
-        afoxvision is the design practice of Fox — websites across commerce,
-        education, ministry, and games, each shipped end to end.
+      <p class="mt-5 max-w-md text-lg leading-relaxed text-sand">
+        AFoxVision is a one-person design practice. I take each project from idea
+        to live site — design, build, and ship — across a wide range of worlds.
       </p>
+
+      <ul class="mt-7 flex flex-wrap gap-2.5">
+        {
+          domains.map((d) => (
+            <li class="rounded-full border border-flame/25 bg-flame/5 px-4 py-1.5 text-sm text-cream">
+              {d}
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
-    <div data-stagger class="grid gap-5 sm:grid-cols-3 lg:grid-cols-1">
+    <div data-stagger class="grid gap-5 sm:grid-cols-3 lg:grid-cols-1 lg:gap-4">
       {
-        principles.map((p) => (
+        principles.map((p, i) => (
           <div
             data-stagger-item
-            class="reveal rounded-xl border border-white/8 bg-ink p-6"
+            class="reveal flex gap-4 rounded-2xl border border-white/8 bg-soot p-6"
           >
-            <h3 class="font-display text-lg font-semibold text-chalk">
-              {p.title}
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-mist">{p.body}</p>
+            <span class="font-display text-2xl font-semibold text-flame/70">
+              0{i + 1}
+            </span>
+            <div>
+              <h3 class="font-display text-lg font-semibold text-cream">
+                {p.title}
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-sand">{p.body}</p>
+            </div>
           </div>
         ))
       }

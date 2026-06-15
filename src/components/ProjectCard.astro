@@ -6,76 +6,88 @@ interface Props {
 }
 const { project } = Astro.props;
 
-const ring: Record<Project["accent"], string> = {
-  amethyst: "hover:border-amethyst/60",
-  emerald: "hover:border-emerald/60",
-  gold: "hover:border-gold/60",
+const cover: Record<Project["accent"], string> = {
+  flame: "from-flame/30 via-rust/10 to-soot",
+  amber: "from-amber/30 via-flame/10 to-soot",
+  rust: "from-rust/35 via-flame/10 to-soot",
 };
-
 const dot: Record<Project["accent"], string> = {
-  amethyst: "bg-amethyst",
-  emerald: "bg-emerald",
-  gold: "bg-gold",
+  flame: "bg-flame",
+  amber: "bg-amber",
+  rust: "bg-rust",
 };
-
-const isExternal = project.href.startsWith("http");
 ---
 
 <a
   href={project.href}
+  target="_blank"
+  rel="noopener noreferrer"
   data-stagger-item
-  class:list={[
-    "reveal group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/8 bg-ink p-7 shadow-xl transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amethyst",
-    ring[project.accent],
-  ]}
+  class="reveal group flex flex-col overflow-hidden rounded-2xl border border-white/8 bg-soot shadow-xl transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-flame/50 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flame"
   style={`view-transition-name: card-${project.slug}`}
-  {...isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}}
+  aria-label={`View ${project.title} live in a new tab`}
 >
-  <!-- sheen sweep on hover -->
-  <span
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/5 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-  >
-  </span>
-
-  <div class="relative">
-    <div
-      class="mb-5 flex items-center gap-2 text-xs uppercase tracking-widest text-mist"
+  <!-- Cover: branded gradient with title; swapped for a screenshot if provided -->
+  <div class:list={["relative aspect-[16/10] overflow-hidden bg-gradient-to-br", cover[project.accent]]}>
+    <!-- fox-mark watermark -->
+    <img
+      src="/fox-mark.png"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute -right-6 -bottom-8 w-44 opacity-[0.12] transition-transform duration-700 group-hover:scale-110"
+    />
+    <!-- faded title watermark -->
+    <span
+      class="absolute left-5 top-4 max-w-[80%] font-display text-3xl font-semibold leading-tight text-cream/85"
     >
-      <span class:list={["inline-block h-1.5 w-1.5 rounded-full", dot[project.accent]]}></span>
-      {project.year}
-    </div>
-
-    <h3 class="font-display text-2xl font-semibold leading-tight text-chalk">
       {project.title}
-    </h3>
-    <p class="mt-3 text-sm leading-relaxed text-mist">{project.blurb}</p>
+    </span>
+    {
+      project.image && (
+        <img
+          src={project.image}
+          alt={`${project.title} preview`}
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+        />
+      )
+    }
+    <!-- live pill -->
+    <span
+      class="absolute right-4 top-4 flex items-center gap-1.5 rounded-full bg-coal/70 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-cream backdrop-blur"
+    >
+      <span class:list={["h-1.5 w-1.5 rounded-full", dot[project.accent]]}></span>
+      Live
+    </span>
   </div>
 
-  <div class="relative mt-7 flex items-center justify-between">
-    <ul class="flex flex-wrap gap-2">
+  <!-- Body -->
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="font-display text-xl font-semibold text-cream">{project.title}</h3>
+    <p class="mt-2 flex-1 text-sm leading-relaxed text-sand">{project.blurb}</p>
+
+    <ul class="mt-4 flex flex-wrap gap-2">
       {
         project.tags.map((tag) => (
-          <li class="rounded-full border border-white/10 px-3 py-1 text-[11px] text-mist">
+          <li class="rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] text-sand">
             {tag}
           </li>
         ))
       }
     </ul>
 
-    <!-- arrow slides right on hover -->
-    <svg
-      class="h-5 w-5 shrink-0 text-mist transition-all duration-300 group-hover:translate-x-1 group-hover:text-chalk"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.7"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
+    <span
+      class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-flame transition-colors group-hover:text-ember"
     >
-      <line x1="5" y1="12" x2="19" y2="12"></line>
-      <polyline points="12 5 19 12 12 19"></polyline>
-    </svg>
+      View Live
+      <svg
+        class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+      >
+        <line x1="7" y1="17" x2="17" y2="7"></line>
+        <polyline points="7 7 17 7 17 17"></polyline>
+      </svg>
+    </span>
   </div>
 </a>

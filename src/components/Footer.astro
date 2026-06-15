@@ -6,11 +6,12 @@ const year = new Date().getFullYear();
   <div
     class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-10 sm:flex-row"
   >
-    <p class="font-display text-sm text-mist">
-      afoxvision &middot; design studio
-    </p>
-    <p class="text-xs text-mist/70">
-      &copy; {year} Fox. Built with Astro.
-    </p>
+    <a href="/" class="flex items-center gap-2.5" aria-label="AFoxVision home">
+      <img src="/fox-mark.png" alt="" width="28" height="26" class="h-7 w-auto" />
+      <span class="font-display text-sm font-semibold text-cream">
+        A<span class="text-flame">Fox</span>Vision
+      </span>
+    </a>
+    <p class="text-xs text-sand/70">&copy; {year} AFoxVision &middot; Design with a sharper eye.</p>
   </div>
 </footer>

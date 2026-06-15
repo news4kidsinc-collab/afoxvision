@@ -1,4 +1,4 @@
-export type Accent = "amethyst" | "emerald" | "gold";
+export type Accent = "flame" | "amber" | "rust";
 
 export interface Project {
   /** URL-safe id, used for the view-transition name */
@@ -10,6 +10,8 @@ export interface Project {
   href: string;
   accent: Accent;
   year: string;
+  /** Optional self-hosted preview at /public/thumbnails/<slug>.jpg */
+  image?: string;
 }
 
 /* ------------------------------------------------------------------
@@ -25,7 +27,7 @@ export const projects: Project[] = [
       "Strips Markdown, invisible characters, and AI filler from any text — fully in the browser, nothing uploaded.",
     tags: ["Tool", "Privacy-first"],
     href: "https://getcleanai.com",
-    accent: "amethyst",
+    accent: "flame",
     year: "2026",
   },
   {
@@ -35,7 +37,7 @@ export const projects: Project[] = [
       "A role-based school administration platform with teacher, student, and admin access built on secure data policies.",
     tags: ["EdTech", "Platform"],
     href: "https://adminschoolsite.com",
-    accent: "emerald",
+    accent: "amber",
     year: "2026",
   },
   {
@@ -45,7 +47,7 @@ export const projects: Project[] = [
       "A 14-realm gamified geometry curriculum that turns a full homeschool course into an adventure.",
     tags: ["EdTech", "Game"],
     href: "https://thegeometryquest.com",
-    accent: "emerald",
+    accent: "rust",
     year: "2026",
   },
   {
@@ -55,7 +57,7 @@ export const projects: Project[] = [
       "A K-12 literacy RPG spanning five reading bands, with progress saved as students level up through the realms.",
     tags: ["EdTech", "Game"],
     href: "https://thereadingquest.com",
-    accent: "emerald",
+    accent: "amber",
     year: "2026",
   },
   {
@@ -65,7 +67,7 @@ export const projects: Project[] = [
       "A guided KJV reading and devotional companion that walks you through Scripture day by day.",
     tags: ["Faith", "KJV"],
     href: "https://biblejourneyplan.com/#today",
-    accent: "gold",
+    accent: "amber",
     year: "2026",
   },
   {
@@ -75,7 +77,7 @@ export const projects: Project[] = [
       "A dark, glass-finished digital scorekeeper for Phase 10 with rule variants and mid-game editing.",
     tags: ["Game", "Tool"],
     href: "https://phasetenscore.com",
-    accent: "amethyst",
+    accent: "flame",
     year: "2026",
   },
   {
@@ -85,7 +87,7 @@ export const projects: Project[] = [
       "A family chore and reward planner that turns everyday tasks into a points system kids actually follow.",
     tags: ["Family", "PWA"],
     href: "https://taskspark-family.netlify.app",
-    accent: "emerald",
+    accent: "rust",
     year: "2026",
   },
   {
@@ -95,7 +97,7 @@ export const projects: Project[] = [
       "A cinematic multiplayer game show with an AI host, 30 categories, and full Daily Double and Final rounds.",
     tags: ["Game", "Multiplayer"],
     href: "https://incredible-blini-897a6b.netlify.app",
-    accent: "amethyst",
+    accent: "flame",
     year: "2026",
   },
   {
@@ -105,7 +107,7 @@ export const projects: Project[] = [
       "Eight immersive KJV escape rooms where every clue and riddle is drawn straight from Scripture.",
     tags: ["Faith", "Game"],
     href: "https://stalwart-praline-7c0afc.netlify.app",
-    accent: "gold",
+    accent: "amber",
     year: "2026",
   },
   {
@@ -115,7 +117,7 @@ export const projects: Project[] = [
       "A branching narrative game about money, faith, and the choices that shape a life — four chapters, five endings.",
     tags: ["Faith", "Game"],
     href: "https://splendorous-bublanina-1f8e57.netlify.app",
-    accent: "gold",
+    accent: "rust",
     year: "2026",
   },
   {
@@ -125,7 +127,7 @@ export const projects: Project[] = [
       "Enter your maxes and a goal, and it writes a complete 13-week strength program with the exact weight on every bar.",
     tags: ["Fitness", "Tool"],
     href: "https://meek-churros-1c708e.netlify.app",
-    accent: "amethyst",
+    accent: "flame",
     year: "2026",
   },
   {
@@ -135,7 +137,7 @@ export const projects: Project[] = [
       "A calm, plain-language family future planner that turns simple answers into an estate-preparation action plan.",
     tags: ["Planning", "Family"],
     href: "https://aesthetic-flan-af022d.netlify.app",
-    accent: "emerald",
+    accent: "rust",
     year: "2026",
   },
   {
@@ -145,7 +147,7 @@ export const projects: Project[] = [
       "A real-time position sizing, risk-to-reward, and trade journaling dashboard for disciplined trade planning.",
     tags: ["Finance", "Tool"],
     href: "https://silly-unicorn-95af22.netlify.app",
-    accent: "gold",
+    accent: "amber",
     year: "2026",
   },
   {
@@ -155,7 +157,7 @@ export const projects: Project[] = [
       "Community-tested recipes for drinks, cleaners, and soaps, ranked by real effectiveness data.",
     tags: ["Lifestyle", "Directory"],
     href: "https://merry-gecko-5bcfe1.netlify.app",
-    accent: "emerald",
+    accent: "flame",
     year: "2026",
   },
 ];

@@ -1,89 +1,60 @@
 @import "tailwindcss";
 
 /* ----------------------------------------------------------------
-   Design tokens — jewel-tone dark house style
-   Fraunces display over Hanken Grotesk body
+   AFoxVision — warm brand palette derived from the fox logo
+   Flame orange over warm charcoal. Fraunces display + Hanken body.
    ---------------------------------------------------------------- */
 @theme {
-  /* Palette */
-  --color-void: #0a0a0f; /* near-black base */
-  --color-ink: #12121a; /* raised surfaces */
-  --color-amethyst: #7c5cff; /* primary accent */
-  --color-emerald: #1fb589; /* secondary accent */
-  --color-gold: #d4a657; /* highlight / brushed gold */
-  --color-mist: #b8b6c8; /* muted body text */
-  --color-chalk: #f4f2ff; /* primary text */
+  --color-coal: #0f0b09;   /* warm near-black base */
+  --color-soot: #1a1411;   /* raised surfaces / cards */
+  --color-flame: #ed5a1f;  /* primary brand orange (from logo) */
+  --color-ember: #ff7d42;  /* lighter orange for hovers/glows */
+  --color-amber: #e0a352;  /* secondary warm gold */
+  --color-rust: #bf4a28;   /* deep terracotta accent */
+  --color-sand: #c4bab1;   /* muted warm body text */
+  --color-cream: #f8f4ef;  /* primary warm off-white */
 
-  /* Type system */
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ----------------------------------------------------------------
-   Self-hosted variable fonts.
-   Drop the two .woff2 files into /public/fonts/ (see fonts/README.txt).
-   Until then the stack falls back to system serif / sans gracefully.
-   ---------------------------------------------------------------- */
 @font-face {
   font-family: "Fraunces";
   src: url("/fonts/fraunces-variable.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
-  font-style: normal;
 }
 @font-face {
   font-family: "Hanken Grotesk";
   src: url("/fonts/hanken-grotesk-variable.woff2") format("woff2");
   font-weight: 300 800;
   font-display: swap;
-  font-style: normal;
 }
 
-/* ----------------------------------------------------------------
-   Base
-   ---------------------------------------------------------------- */
 html {
-  background: var(--color-void);
-  color: var(--color-chalk);
+  background: var(--color-coal);
+  color: var(--color-cream);
   font-family: var(--font-sans);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-
-body {
-  min-height: 100dvh;
-}
+body { min-height: 100dvh; }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-amethyst) 35%, transparent);
-  color: var(--color-chalk);
+  background: color-mix(in srgb, var(--color-flame) 35%, transparent);
+  color: var(--color-cream);
 }
 
-/* ----------------------------------------------------------------
-   Animation primitives.
-   Elements with .reveal start hidden; the Motion runtime fades them in.
-   If JS is disabled, .no-js forces them visible (progressive enhancement).
-   ---------------------------------------------------------------- */
-.reveal {
-  opacity: 0;
-}
-.no-js .reveal {
-  opacity: 1;
-}
+/* Animation primitives: hidden until the Motion runtime reveals them.
+   No-JS / reduced-motion fall back to fully visible. */
+.reveal { opacity: 0; }
+.no-js .reveal { opacity: 1; }
 
-/* Respect reduced-motion everywhere: show content, kill transitions. */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; }
   ::view-transition-group(*),
   ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
+  ::view-transition-new(*) { animation: none !important; }
 }

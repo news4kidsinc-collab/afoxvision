@@ -2,50 +2,77 @@
 ---
 
 <section
-  class="relative mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-center px-6 py-20"
+  class="relative mx-auto grid min-h-[82vh] max-w-6xl grid-cols-1 items-center gap-10 px-6 py-16 lg:grid-cols-[1.1fr_0.9fr]"
 >
-  <!-- Ambient amethyst glow behind the headline -->
+  <!-- Ambient flame glow -->
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-amethyst/15 blur-[130px]"
+    class="pointer-events-none absolute right-0 top-1/4 -z-10 h-[34rem] w-[34rem] rounded-full bg-flame/15 blur-[130px]"
   >
   </div>
 
-  <p
-    data-reveal
-    class="reveal mb-5 text-sm uppercase tracking-[0.35em] text-gold"
-  >
-    Website design studio
-  </p>
-
-  <h1
-    data-reveal
-    class="reveal max-w-4xl font-display text-5xl font-semibold leading-[1.04] sm:text-7xl"
-    style="view-transition-name: hero-title"
-  >
-    Design with a sharper eye.
-  </h1>
-
-  <p
-    data-reveal
-    class="reveal mt-6 max-w-xl text-lg leading-relaxed text-mist"
-  >
-    A working showcase of websites built for speed, clarity, and presence —
-    each one live and explorable.
-  </p>
-
-  <div data-reveal class="reveal mt-10 flex flex-wrap gap-4">
-    <a
-      href="#work"
-      class="rounded-full bg-chalk px-7 py-3 text-sm font-semibold text-void transition-all duration-300 hover:scale-[1.03] hover:bg-amethyst hover:text-chalk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amethyst"
+  <!-- Text column -->
+  <div class="order-2 lg:order-1">
+    <p
+      data-reveal
+      class="reveal mb-5 flex items-center gap-2 text-sm uppercase tracking-[0.32em] text-amber"
     >
-      View the work
-    </a>
-    <a
-      href="#contact"
-      class="rounded-full border border-white/15 px-7 py-3 text-sm font-semibold text-chalk transition-colors duration-300 hover:border-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amethyst"
+      <span class="inline-block h-1.5 w-1.5 rounded-full bg-flame"></span>
+      Website design studio
+    </p>
+
+    <h1
+      data-reveal
+      class="reveal font-display text-6xl font-semibold leading-[0.98] tracking-tight sm:text-7xl"
+      style="view-transition-name: hero-title"
     >
-      Start a project
-    </a>
+      A<span class="text-flame">Fox</span>Vision
+    </h1>
+
+    <p
+      data-reveal
+      class="reveal mt-6 font-display text-2xl italic text-cream/90"
+    >
+      Design with a sharper eye.
+    </p>
+
+    <p
+      data-reveal
+      class="reveal mt-5 max-w-xl text-lg leading-relaxed text-sand"
+    >
+      A curated showcase of websites I've built — each one live, fast, and fully
+      functional. Browse them, enjoy the details, and tell me which one you like
+      best&hellip; or what you want to see next.
+    </p>
+
+    <div data-reveal class="reveal mt-9 flex flex-wrap gap-4">
+      <a
+        href="#work"
+        class="rounded-full bg-flame px-7 py-3 text-sm font-semibold text-coal transition-all duration-300 hover:scale-[1.03] hover:bg-ember focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flame"
+      >
+        View the work
+      </a>
+      <a
+        href="#connect"
+        class="rounded-full border border-white/15 px-7 py-3 text-sm font-semibold text-cream transition-colors duration-300 hover:border-flame/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flame"
+      >
+        What should I build next?
+      </a>
+    </div>
+  </div>
+
+  <!-- Logo column -->
+  <div
+    data-reveal
+    class="reveal order-1 flex justify-center lg:order-2 lg:justify-end"
+  >
+    <img
+      src="/fox-mark.png"
+      alt="AFoxVision fox logo"
+      width="728"
+      height="668"
+      class="w-56 max-w-full drop-shadow-[0_25px_60px_rgba(237,90,31,0.25)] sm:w-72 lg:w-full"
+      style="view-transition-name: hero-mark"
+    />
   </div>
 </section>

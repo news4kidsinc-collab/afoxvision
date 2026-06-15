@@ -10,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = "afoxvision — design studio",
-  description = "A working showcase of high-end website design by Fox. Each site is live and explorable.",
+  title = "AFoxVision — Design with a sharper eye",
+  description = "A curated showcase of live, fast, fully functional websites built by AFoxVision.",
   image = "/og-image.jpg",
 } = Astro.props;
 
@@ -23,7 +23,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/fox-mark-square.png" type="image/png" />
+    <meta name="theme-color" content="#0f0b09" />
     <link rel="canonical" href={canonical} />
 
     <!-- Preload the two variable fonts to avoid layout shift -->
@@ -62,7 +63,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     </script>
   </head>
 
-  <body class="bg-void text-chalk">
+  <body class="bg-coal text-cream">
     <slot />
 
     <!--
