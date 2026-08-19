@@ -81,7 +81,7 @@ import { isSupabaseConfigured } from "../lib/supabase";
 
       if (!(window as any).__SUPABASE_READY || !supabase) {
         status.textContent =
-          "Form backend isn't connected yet — add your Supabase keys to enable messages.";
+          "Form backend is not connected yet. Add your Supabase keys to enable messages.";
         return;
       }
 
@@ -97,8 +97,8 @@ import { isSupabaseConfigured } from "../lib/supabase";
 
       btn.disabled = false;
       status.textContent = error
-        ? "Something went wrong — please try again."
-        : "Got it — thank you. I'll be in touch.";
+        ? "Something went wrong. Please try again."
+        : "Got it. Thank you. I will be in touch.";
       if (!error) form.reset();
     });
   }
